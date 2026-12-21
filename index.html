@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where art listens</title>
+<meta name="claude:search" content="An interactive photomontage on a white ground: a vinyl record, an axonometric cube, a musical staff and cut-out photo fragments float in the air with soft shadows. Clicking a piece lifts it higher, plays a short tone and shows where the photo was taken. Constructivist collage about music and art.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#161412}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1400px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700}
+p.sub{margin:0 0 18px;color:#555;font-size:15px}
+#stage{position:relative;width:100%;aspect-ratio:2/1;background:#fff;perspective:1600px;user-select:none}
+.pc{position:absolute;pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s;animation:float var(--d) ease-in-out var(--del) infinite alternate;filter:drop-shadow(0 var(--sh) calc(var(--sh)*1.5) rgba(20,16,12,.2))}
+.pc img{width:100%;height:100%;display:block;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.pc[data-id=staff]{pointer-events:none;filter:none;animation:none}
+@keyframes float{from{translate:0 0}to{translate:0 calc(var(--amp)*-1)}}
+.pc.hv{filter:drop-shadow(0 calc(var(--sh)*1.8) calc(var(--sh)*2.4) rgba(20,16,12,.24))}
+.pc.on{transform:translateY(-4%) scale(1.06);filter:drop-shadow(0 46px 44px rgba(20,16,12,.3));z-index:50!important}
+.pc[data-id=vinyl].on img{animation:rot 4s linear infinite}
+.pc[data-id=cube].on img{transform:rotateY(20deg) rotateX(10deg)}
+.pc.on.reveal img{filter:contrast(1.3)}
+.pc.on.tilt img{transform:rotate(-6deg)}
+.pc.on.note img{animation:bop .55s ease}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes bop{40%{transform:translateY(-14%) scale(1.1)}}
+#cap{position:absolute;left:2%;bottom:3%;max-width:min(430px,62%);background:#fff;border:1.5px solid var(--ink);padding:12px 14px;font-size:14px;opacity:0;translate:0 8px;transition:.35s;pointer-events:none;z-index:60}
+#cap.show{opacity:1;translate:0 0}
+#cap b{display:block;font-size:17px}#cap i{display:block;margin-top:6px;font-style:normal;color:#b8321e}#cap i:empty{display:none}
+.foot{margin-top:14px;font-size:13px;color:#666}
+#wrap{overflow-x:auto;scrollbar-width:none}
+@media(max-width:700px){#stage{width:780px}#cap{position:fixed;left:12px;right:12px;bottom:12px;max-width:none}p.sub::after{content:' 옆으로 밀어서 둘러보세요.'}}
+@media (prefers-reduced-motion:reduce){.pc{animation:none}.pc[data-id=vinyl].on img{animation:none}}
+</style></head><body><main>
+<h1>Where art listens</h1>
+<p class="sub">모든 그림과 건축은 결국 어떤 소리로 남는다. 떠 있는 조각을 눌러 보세요.</p>
+<div id="wrap"><div id="stage"><div id="cap"><b></b><span></span><i></i></div></div></div>
+<p class="foot">모든 조각은 직접 찍은 사진의 실제 픽셀에서 잘라냈다 · Vienna · Paris · Florence · Amsterdam · Los Angeles · Tokyo</p>
+</main>
+<script>
+{
+const L=[{"id": "cello", "x": 8.333, "y": 37.333, "w": 50.356, "h": 58.044, "t": "첼로의 나무결", "s": "Musikverein 공연 프로그램 속 첼로 · Vienna · 2024.11", "fx": "tilt", "z": 1}, {"id": "opera", "x": 4.0, "y": 6.044, "w": 29.244, "h": 36.844, "t": "빈 국립오페라 극장", "s": "Vienna State Opera · 2024.11.10 · 망점으로 분해", "fx": "reveal", "z": 2}, {"id": "cube", "x": 19.489, "y": 25.956, "w": 21.022, "h": 46.311, "t": "큐브 · 프로그램 / 클림트 / 레코드숍", "s": "윗면 Musikverein 프로그램(Rossini · Beethoven · Tchaikovsky) · 왼쪽 Klimt 〈Kiss〉 Belvedere · 오른쪽 도쿄 레코드숍 Blonde · MF DOOM", "fx": "spin", "z": 4}, {"id": "staff", "x": 39.311, "y": 9.289, "w": 56.067, "h": 75.333, "t": "오선", "s": "", "fx": "none", "z": 3}, {"id": "vinyl", "x": 55.689, "y": 9.378, "w": 37.311, "h": 74.622, "t": "레코드 · 무지크페라인의 홈", "s": "Musikverein 황금홀 사진을 원형으로 감아 만든 홈 · 라벨 Mondrian · The Broad, LA", "fx": "spin", "z": 5}, {"id": "n_dome", "x": 40.867, "y": 68.711, "w": 5.867, "h": 11.733, "t": "피렌체 두오모", "s": "Florence · 2025.06.08", "fx": "note", "z": 6}, {"id": "n_babel", "x": 48.4, "y": 64.933, "w": 4.267, "h": 8.533, "t": "브뤼헐 〈바벨탑〉", "s": "Kunsthistorisches Museum · Vienna · 2024.11.10", "fx": "note", "z": 6}, {"id": "n_sun", "x": 51.6, "y": 57.867, "w": 3.467, "h": 6.933, "t": "고흐 〈해바라기〉", "s": "Van Gogh Museum · Amsterdam · 2024.11.15", "fx": "note", "z": 6}, {"id": "n_basq", "x": 89.0, "y": 12.311, "w": 4.8, "h": 9.6, "t": "Basquiat", "s": "The Broad · Los Angeles · 2026.05.17", "fx": "note", "z": 6}, {"id": "bw", "x": 1.911, "y": 55.333, "w": 18.778, "h": 38.711, "t": "루이비통 재단의 유리 지붕", "s": "Fondation Louis Vuitton · Paris · Frank Gehry · 그림자와 사람", "fx": "reveal", "z": 3}, {"id": "organ0", "x": 42.667, "y": 4.0, "w": 5.489, "h": 17.333, "t": "파이프오르간", "s": "Musikverein 황금홀 · 반복은 리듬이 된다", "fx": "note", "z": 4}, {"id": "organ1", "x": 49.0, "y": 6.267, "w": 5.511, "h": 17.333, "t": "파이프오르간", "s": "Musikverein 황금홀 · 반복은 리듬이 된다", "fx": "note", "z": 4}, {"id": "organ2", "x": 55.333, "y": 8.533, "w": 5.489, "h": 17.333, "t": "파이프오르간", "s": "Musikverein 황금홀 · 반복은 리듬이 된다", "fx": "note", "z": 4}, {"id": "organ3", "x": 61.667, "y": 10.8, "w": 5.511, "h": 17.333, "t": "파이프오르간", "s": "Musikverein 황금홀 · 반복은 리듬이 된다", "fx": "note", "z": 4}, {"id": "yellow", "x": 51.0, "y": 70.667, "w": 10.022, "h": 10.044, "t": "노랑", "s": "색면 · 몬드리안과 고흐의 노랑", "fx": "tilt", "z": 2}, {"id": "blue", "x": 80.667, "y": 78.0, "w": 17.689, "h": 12.711, "t": "풍선개의 파란 표면", "s": "Jeff Koons · The Broad · Los Angeles", "fx": "tilt", "z": 2}];
+const st=document.getElementById('stage'),cap=document.getElementById('cap');
+const notes=[261.6,293.7,329.6,392,440,523.3,587.3,659.3];
+let ac=null;
+const hz=m=>440*2**((m-69)/12);
+const RO=[64,68,71,76],BE=[60,64,67,72],TC=[50,53,57,62];
+const MUS={
+ vinyl:{seq:BE,tl:'♪ Beethoven 피아노 협주곡 1번 op.15 · C장조'},
+ cello:{seq:TC,tl:'♪ Tchaikovsky Souvenir de Florence op.70 · D단조'},
+ cube:{chords:[RO.slice(0,3),BE.slice(0,3),TC.slice(0,3)],tl:'♪ 그날의 프로그램 · Rossini E장조 → Beethoven C장조 → Tchaikovsky D단조'},
+ organ0:{seq:[RO[0]],tl:'♪ Rossini 〈세비야의 이발사〉 서곡 · E장조'},organ1:{seq:[RO[1]],tl:'♪ Rossini 〈세비야의 이발사〉 서곡 · E장조'},
+ organ2:{seq:[RO[2]],tl:'♪ Rossini 〈세비야의 이발사〉 서곡 · E장조'},organ3:{seq:[RO[3]],tl:'♪ Rossini 〈세비야의 이발사〉 서곡 · E장조'}};
+function note(m,t,d,v){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function tone(i){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,m=MUS[L[i].id];
+ if(m&&m.chords)m.chords.forEach((c,k)=>c.forEach(n=>note(n,t+k*.55,1,.07)));
+ else if(m)m.seq.forEach((n,k)=>note(n,t+k*.18,1.2,.14));
+ else note(Math.round(12*Math.log2(notes[i%notes.length]/440))+69,t,1.2,.16)}catch(e){}}
+st.insertAdjacentHTML('afterbegin',L.map((l,i)=>`<div class="pc ${l.fx}" data-id="${l.id}" data-i="${i}" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;z-index:${l.z};--d:${(4+(i*37%30)/10).toFixed(1)}s;--del:-${(i*0.7%4).toFixed(1)}s;--amp:${8+i%5*3}px;--sh:${10+l.z*3}px"><img src="L/${l.id}.webp" alt=""></div>`).join(''));
+let cur=null;
+const wr=document.getElementById('wrap');if(wr.scrollWidth>wr.clientWidth)wr.scrollLeft=(wr.scrollWidth-wr.clientWidth)/2;
+const hit={};
+L.forEach(l=>{const im=new Image();im.src='L/'+l.id+'.webp';im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);hit[l.id]=x}});
+function pick(e){
+  const els=[...st.querySelectorAll('.pc')].filter(p=>p.dataset.id!=='staff').sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0));
+  for(const p of els){const r=p.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)continue;
+    const x=hit[p.dataset.id];if(!x)return p;
+    const px=Math.floor((e.clientX-r.left)/r.width*x.canvas.width),py=Math.floor((e.clientY-r.top)/r.height*x.canvas.height);
+    if(x.getImageData(px,py,1,1).data[3]>20)return p}
+  return null}
+let hv=null;st.addEventListener('pointermove',e=>{const p=pick(e);st.style.cursor=p?'pointer':'default';if(p!==hv){hv&&hv.classList.remove('hv');p&&p.classList.add('hv');hv=p}});st.addEventListener('pointerleave',()=>{hv&&hv.classList.remove('hv');hv=null});
+st.addEventListener('click',e=>{
+  const p=pick(e);
+  if(cur&&cur!==p)cur.classList.remove('on');
+  if(!p||p===cur){cur&&cur.classList.remove('on');cur=null;cap.classList.remove('show');return}
+  const l=L[+p.dataset.i];p.classList.add('on');cur=p;tone(+p.dataset.i);
+  cap.querySelector('b').textContent=l.t;cap.querySelector('span').textContent=l.s;cap.querySelector('i').textContent=(MUS[l.id]||{}).tl||'';cap.classList.add('show');
+});
+}
+</script></body></html>
