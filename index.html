@@ -31,7 +31,8 @@ p.sub{margin:0 0 18px;color:#555;font-size:15px}
 #wrap{overflow-x:auto;scrollbar-width:none}
 @media(max-width:700px){#stage{width:780px}#cap{position:fixed;left:12px;right:12px;bottom:12px;max-width:none}p.sub::after{content:' 옆으로 밀어서 둘러보세요.'}}
 @media (prefers-reduced-motion:reduce){.pc{animation:none}.pc[data-id=vinyl].on img{animation:none}}
-</style></head><body><main>
+html.emb main{padding:4px 0}html.emb h1,html.emb p.sub,html.emb .foot{display:none}
+</style><script>try{if(self!==top)document.documentElement.classList.add('emb')}catch(e){document.documentElement.classList.add('emb')}</script></head><body><main>
 <h1>Where art listens</h1>
 <p class="sub">모든 그림과 건축은 결국 어떤 소리로 남는다. 떠 있는 조각을 눌러 보세요.</p>
 <div id="wrap"><div id="stage"><div id="cap"><b></b><span></span><i></i></div></div></div>
